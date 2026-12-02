@@ -2,7 +2,7 @@
   description = "A very basic flake";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs?ref=release-26.05";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     # Colors
@@ -26,6 +26,11 @@
     impermanence.url = "github:nix-community/impermanence";
     hoopsnake.url = "github:boinkor-net/hoopsnake";
     Neve.url = "github:triserden/Neve";
+    nixvim = {
+      url = "github:nix-community/nixvim";
+      # If you are not running an unstable channel of nixpkgs, select the corresponding branch of Nixvim.
+      # url = "github:nix-community/nixvim/nixos-26.05";
+    };
 
     disko = {
       url = "github:nix-community/disko";
@@ -59,6 +64,7 @@
             ./hosts/megumi
 
             home-manager.nixosModules.home-manager
+            inputs.nixvim.nixosModules.nixvim
             inputs.noctalia-greeter.nixosModules.default
             inputs.noctalia.nixosModules.default
             {

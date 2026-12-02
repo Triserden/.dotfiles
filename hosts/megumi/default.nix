@@ -18,15 +18,19 @@ in { inputs, pkgs, lib, ... }: {
     ./disk-config.nix
     ../common/noctalia.nix
     ../common/hyprland
+    ../../modules/cli.nix
+    ../../modules/gui.nix
 
-    ../../programs/docker.nix
-    ../../programs/foot.nix
+    # ----- Extra programs not installed by default -----
+    #../../programs/docker.nix
     ../../programs/discord.nix
     ../../programs/obsidian.nix
     ../../programs/thunderbird.nix
-    ../../programs/prismlauncher.nix
+    # ../../programs/prismlauncher.nix
 
   ];
+
+  nixpkgs.config.allowUnfree = true;
 
   # Virt
   services.qemuGuest.enable = true;
