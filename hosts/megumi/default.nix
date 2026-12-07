@@ -18,15 +18,18 @@ in { inputs, pkgs, lib, ... }: {
     ./disk-config.nix
     ../common/noctalia.nix
     ../common/hyprland
-    ../../modules/cli.nix
-    ../../modules/gui.nix
 
+    ../../programs/cli
+
+    ../../programs/gui
     # ----- Extra programs not installed by default -----
-    #../../programs/docker.nix
-    ../../programs/discord.nix
-    ../../programs/obsidian.nix
-    ../../programs/thunderbird.nix
-    # ../../programs/prismlauncher.nix
+    ../../programs/gui/discord.nix
+    ../../programs/gui/obsidian.nix
+    ../../programs/gui/thunderbird.nix
+
+    #  ../../programs/gaming/
+    # ../../programs/gaming/steam.nix
+    # ../../programs/gamingprismlauncher.nix
 
   ];
 

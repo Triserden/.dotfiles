@@ -1,7 +1,7 @@
 { pkgs, ... }: {
   imports = [
-    ../programs/foot.nix
-    #../programs/nvim.nix 
+    ../foot.nix
+    #./nvim.nix 
   ];
 
   fonts.packages = with pkgs; [
