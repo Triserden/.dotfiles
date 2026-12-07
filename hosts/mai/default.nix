@@ -17,7 +17,7 @@ in { inputs, ... }: {
     ./hardware-configuration.nix
     ./disk-config.nix
 
-    ../../programs/docker.nix
+    ../../programs/programming/docker.nix
     ./services
 
   ];
