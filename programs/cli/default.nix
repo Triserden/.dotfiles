@@ -1,6 +1,6 @@
 { pkgs, ... }: {
   imports = [
-    ../foot.nix
+    ./foot.nix
     #./nvim.nix 
   ];
 

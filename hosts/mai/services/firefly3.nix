@@ -31,7 +31,7 @@ in {
 
   # Containers
   virtualisation.oci-containers.containers."firefly_iii_core" = {
-    image = "fireflyiii/core:version-6.6.6";
+    image = "fireflyiii/core:version-6.7.15";
     volumes =
       [ "/data/firefly3/firefly_iii_upload:/var/www/html/storage/upload:rw" ];
     labels = {
@@ -61,7 +61,11 @@ in {
   virtualisation.oci-containers.containers."firefly_iii_cron" = {
     image = "alpine";
     # TODO: Move this to env file and regen secrets
-     cmd = [ "sh" "-c" " apk add tzdata && ln -s /usr/share/zoneinfo/ /etc/localtime && echo \"0 3 * * * wget -qO- http://app:8080/api/v1/cron/qhVIM2943RYIhfhxklDhWxi4BSkJA1U8;echo\" > /tmp/crontab_tmp && echo -e \"40 2 * * * wget -qO - --post-data '' --header 'Accept: application/json' 'http://importer:8080/autoimport?directory=/import&secret=MOaEk9X549W4dnq5byBrxB1GZNvYE0ut'\" >> /tmp/crontab_tmp && crontab /tmp/crontab_tmp && rm /tmp/crontab_tmp && crond -f -L /dev/stdout" ];
+    cmd = [
+      "sh"
+      "-c"
+      " apk add tzdata && ln -s /usr/share/zoneinfo/ /etc/localtime && echo \"0 3 * * * wget -qO- http://app:8080/api/v1/cron/qhVIM2943RYIhfhxklDhWxi4BSkJA1U8;echo\" > /tmp/crontab_tmp && echo -e \"40 2 * * * wget -qO - --post-data '' --header 'Accept: application/json' 'http://importer:8080/autoimport?directory=/import&secret=MOaEk9X549W4dnq5byBrxB1GZNvYE0ut'\" >> /tmp/crontab_tmp && crontab /tmp/crontab_tmp && rm /tmp/crontab_tmp && crond -f -L /dev/stdout"
+    ];
     log-driver = "journald";
     extraOptions = [ "--network-alias=cron" "--network=internal" ];
   };
@@ -95,7 +99,7 @@ in {
     wantedBy = [ "docker-compose-firefly3-root.target" ];
   };
   virtualisation.oci-containers.containers."firefly_iii_importer" = {
-    image = "fireflyiii/data-importer:version-2.3.4";
+    image = "fireflyiii/data-importer:version-2.3.10";
     labels = {
       "traefik.enable" = "true";
       "traefik.http.routers.fireflyimporter.entrypoints" = "websecure";
@@ -108,8 +112,12 @@ in {
       [ config.sops.secrets."services/firefly3importer.env".path ];
     dependsOn = [ "firefly_iii_core" ];
     log-driver = "journald";
-    extraOptions =
-      [ "--hostname=importer" "--network-alias=importer" "--network=internal" "--mount=type=volume,source=ff3_import,target=/import" ];
+    extraOptions = [
+      "--hostname=importer"
+      "--network-alias=importer"
+      "--network=internal"
+      "--mount=type=volume,source=ff3_import,target=/import"
+    ];
   };
   systemd.services."docker-firefly_iii_importer" = {
     serviceConfig = {
